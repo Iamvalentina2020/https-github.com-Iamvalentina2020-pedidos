@@ -1,0 +1,91 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h2 class="mb-4">Bienvenido, @Model.CurrentUser.Name</h2>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card text-bg-light">
+            <div class="card-body">
+                <h6 class="card-title">Usuarios</h6>
+                <h3 class="mb-0">@Model.TotalUsers</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-light">
+            <div class="card-body">
+                <h6 class="card-title">Productos</h6>
+                <h3 class="mb-0">@Model.TotalProducts</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-light">
+            <div class="card-body">
+                <h6 class="card-title">Pedidos</h6>
+                <h3 class="mb-0">@Model.TotalOrders</h3>
+                <small class="text-muted">Pendientes: @Model.PendingOrders</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-bg-light">
+            <div class="card-body">
+                <h6 class="card-title">Ventas (entregadas)</h6>
+                <h3 class="mb-0">@Model.TotalSales.ToString("C")</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mt-3">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header">Pedidos recientes</div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in Model.RecentOrders)
+                        {
+                            <tr>
+                                <td>@o.Id</td>
+                                <td>@o.Customer?.Name</td>
+                                <td>@o.OrderDate.ToLocalTime()</td>
+                                <td>@o.Status</td>
+                                <td>@o.Total.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    @if (Model.LowStockProducts?.Any() == true)
+    {
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-header">Stock bajo</div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var p in Model.LowStockProducts)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            @p.Name
+                            <span class="badge bg-danger rounded-pill">@p.Stock</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    }
+</div>

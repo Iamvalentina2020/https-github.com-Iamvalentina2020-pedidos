@@ -1,0 +1,14 @@
+﻿@model User
+@{
+    ViewData["Title"] = "Eliminar usuario";
+}
+<h2>Eliminar usuario</h2>
+<div class="alert alert-warning">
+    ¿Confirmas eliminar (soft-delete) al usuario <strong>@Model.Name</strong>?
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
